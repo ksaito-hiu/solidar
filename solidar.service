@@ -1,0 +1,23 @@
+[Unit]
+Description=Solidar - File System Watcher for Community Solid Server
+After=network.target
+
+[Service]
+User=app
+Group=app
+WorkingDirectory=/home/app/solidar
+
+# ExecStartPre=/usr/bin/env npm run build
+ExecStart=/usr/bin/env npm start
+
+# 異常終了時に自動再起動
+Restart=always
+RestartSec=10
+
+# 環境変数
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+EnvironmentFile=/home/app/solidar/.env
+
+[Install]
+WantedBy=multi-user.target
+
